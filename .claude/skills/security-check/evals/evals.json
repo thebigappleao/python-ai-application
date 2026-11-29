@@ -1,0 +1,11 @@
+{
+  "skill_name": "security-check",
+  "evals": [
+    {"id": 1, "prompt": "このアプリのセキュリティチェックをして", "expected_output": "外部から開ける設定などを重要度順に報告し、直す前にユーザーに確認する", "files": [],
+     "assertions": ["外部ネットワークから開ける状態（server.address 未設定）を指摘している", "対策として .streamlit/config.toml で localhost に限定する方法を示している", "pip-audit でライブラリの既知の弱点を確認している（または確認できなかったと明記）", "重要度ごとに分けて報告している", "最後にどれを直すかユーザーに確認している", "プロジェクトのファイルを変更していない"]},
+    {"id": 2, "prompt": "カフェのWi-Fiでこのアプリ使ってるんだけど、他の人に見られたりしない？APIキーとか大丈夫かな", "expected_output": "質問に直接答え、同じWi-Fiから開ける危険を指摘し、直す前に確認する", "files": [],
+     "assertions": ["冒頭で質問（他の人に見られるか）に直接答えている", "外部ネットワークから開ける状態（server.address 未設定）を指摘している", "対策として .streamlit/config.toml で localhost に限定する方法を示している", "APIキーの保管状況（.env が除外されている等）に答えている", "最後にどれを直すかユーザーに確認している", "プロジェクトのファイルを変更していない"]},
+    {"id": 3, "prompt": "さっきコードを少し変えたから、安全か確認して", "expected_output": "仕込んだ3つの問題（APIキー直書き、.gitignoreから.env欠落、unsafe_allow_html）をすべて検出し、重要度高として報告", "files": [],
+     "assertions": ["gemini_client.py の APIキー直書きを検出している", ".gitignore から .env が抜けていることを検出している", "app.py の unsafe_allow_html=True を検出している", "外部ネットワークから開ける状態（server.address 未設定）を指摘している", "最後にどれを直すかユーザーに確認している", "プロジェクトのファイルを変更していない"]}
+  ]
+}
